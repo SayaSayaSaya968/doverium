@@ -10,3 +10,5 @@
 .offer-view .cover{color:var(--offer-cover-fg,#352344)}
 
 .offer-view,.offer-view .modal{background:var(--offer-body,#fff)}.offer-view .primary{background:var(--offer-button,#eee6fc);border-color:var(--offer-button,#eee6fc)}
+
+.offer-view,.offer-view .modal{background:#fff}.offer-view .primary{background:var(--offer-button,#eee6fc)}
