@@ -2,6 +2,6 @@ import {seed,correctedOffers} from '../../lib/catalog-seed.js';
 export async function onRequestGet({env}) {
  try {
   const snapshot = env.CATALOG ? await env.CATALOG.get('published','json') : null;
-  return Response.json(correctedOffers(snapshot?.offers || seed).filter(o=>!o.hidden),{headers:{'Cache-Control':'no-store'}});
+  const categories=snapshot?.categories??[{"id":0,"name":"Здоровье и красота","color":"#9377E6","hidden":false},{"id":1,"name":"Спорт","color":"#FBE6E6","hidden":false},{"id":2,"name":"Обучение","color":"#D4C6FF","hidden":false},{"id":3,"name":"Хобби, услуги, подарки","color":"#FFD8ED","hidden":false},{"id":4,"name":"Дети","color":"#FDB369","hidden":false},{"id":5,"name":"Страхование","color":"#AFAFAF","hidden":false},{"id":6,"name":"Банки","color":"#CDE8FF","hidden":false},{"id":7,"name":"Недвижимость","color":"#9E4875","hidden":false},{"id":8,"name":"Путешествия","color":"#66D3AF","hidden":false},{"id":9,"name":"Питомцы","color":"#C6B1F5","hidden":false}];const offers=correctedOffers(snapshot?.offers||seed).filter(o=>!o.hidden&&categories.some(c=>c.id===o.cat&&!c.hidden));const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());return Response.json({categories:categories.filter(c=>!c.hidden),offers,news:(snapshot?.news||[]).filter(n=>!n.hidden&&n.start<=today&&n.end>=today&&offers.some(o=>o.id===n.offerId))},{headers:{'Cache-Control':'no-store'}});
  } catch {return new Response('Catalog unavailable',{status:503});}
 }
