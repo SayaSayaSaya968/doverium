@@ -8,3 +8,5 @@
 .offer-view{background:color-mix(in srgb,var(--offer-bg) 6%,white)}.offer-view .cover{background:var(--offer-bg);color:#fff}.offer-view .modal{background:color-mix(in srgb,var(--offer-bg) 6%,white)}.offer-view .primary{background:color-mix(in srgb,var(--offer-bg) 18%,white);border-color:color-mix(in srgb,var(--offer-bg) 30%,white);color:#352344}
 
 .offer-view .cover{color:var(--offer-cover-fg,#352344)}
+
+.offer-view,.offer-view .modal{background:var(--offer-body,#fff)}.offer-view .primary{background:var(--offer-button,#eee6fc);border-color:var(--offer-button,#eee6fc)}
