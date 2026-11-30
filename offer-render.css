@@ -4,3 +4,5 @@
 .offer-view .offer-window-controls{position:sticky;top:0;height:0;z-index:5;display:flex;justify-content:flex-end;padding-right:12px;pointer-events:none}.offer-view .offer-window-close{pointer-events:auto;float:none;margin-top:12px;width:44px;height:44px;flex:none;display:grid;place-items:center;font-size:26px;line-height:1;border:1px solid #e2e2e2;background:#fff;color:#352344;box-shadow:0 1px 5px #00000012}.offer-view .cover .wordmark{padding-left:54px;padding-right:54px}@media(max-width:350px){.offer-view .cover .wordmark{padding-left:40px;padding-right:40px}}
 
 .offer-view .modal h2{font-weight:600}
+
+.offer-view{background:color-mix(in srgb,var(--offer-bg) 6%,white)}.offer-view .cover{background:var(--offer-bg);color:#fff}.offer-view .modal{background:color-mix(in srgb,var(--offer-bg) 6%,white)}.offer-view .primary{background:color-mix(in srgb,var(--offer-bg) 18%,white);border-color:color-mix(in srgb,var(--offer-bg) 30%,white);color:#352344}
