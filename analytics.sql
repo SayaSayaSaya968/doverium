@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY, ts TEXT NOT NULL, type TEXT NOT NULL, offer INTEGER, value TEXT, result_count INTEGER, visitor TEXT NOT NULL, session TEXT NOT NULL, device TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS events_ts ON events(ts);
